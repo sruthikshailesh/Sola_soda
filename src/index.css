@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Flavor mood tokens (updated dynamically per active flavor) */
+    --accent: #ff4d1c;
+    --accent-bright: #ffd07f;
+    --accent-soft: rgba(255, 77, 28, 0.28);
+    --bg-stage: #120806;
+    --bg-section: #230d07;
+    --bg-surface: #1b0b07;
+    --shadow-tint: rgba(255, 77, 28, 0.28);
+    --light-temp: #ffd8bd;
+    --button-ink: #120806;
+
+    /* Four disciplined ink hierarchy levels (WCAG AA compliant on dark grounds) */
+    --ink-1: #faf8f5;
+    --ink-2: rgba(250, 248, 245, 0.82);
+    --ink-3: rgba(250, 248, 245, 0.64);
+    --ink-4: rgba(250, 248, 245, 0.48);
+
+    /* Surface & border tokens */
+    --line-subtle: rgba(255, 255, 255, 0.1);
+    --line-strong: rgba(255, 255, 255, 0.22);
+    --surface-1: rgba(255, 255, 255, 0.04);
+    --surface-2: rgba(255, 255, 255, 0.08);
+    --surface-panel: rgba(18, 16, 15, 0.82);
+
+    /* Fluid typography scale (12px min, 16px body) */
+    --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+    --text-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+    --text-base: clamp(1rem, 0.96rem + 0.16vw, 1.0625rem);
+    --text-lg: clamp(1.125rem, 1.05rem + 0.32vw, 1.375rem);
+    --text-h3: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
+    --text-h2: clamp(2.15rem, 1.55rem + 2.8vw, 4.1rem);
+    --text-hero: clamp(2.35rem, 1.4rem + 4.3vw, 4.8rem);
+
+    /* Radii & Spacing */
+    --radius-sm: 0.75rem;
+    --radius-md: 1.25rem;
+    --radius-lg: 1.75rem;
+    --radius-pill: 999px;
+    --space-section: clamp(4.25rem, 3rem + 5vw, 7.5rem);
+
+    /* Single easing family & three durations */
+    --ease-sola: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-fast: 150ms;
+    --dur-med: 350ms;
+    --dur-slow: 700ms;
+
+    /* Shadows */
+    --shadow-panel: 0 22px 60px rgba(0, 0, 0, 0.48);
+    --shadow-can: 0 32px 72px var(--shadow-tint);
+  }
+
+  html {
+    background-color: var(--bg-stage);
+    color: var(--ink-1);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--bg-stage);
+    color: var(--ink-1);
+    transition: background-color var(--dur-slow) var(--ease-sola);
+    font-feature-settings: 'lnum' 1;
+  }
+
+  /* Strong accessible keyboard focus styles */
+  :focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Respect user motion preferences globally */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Skip link for keyboard users */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 120;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-bright);
+  color: #0b0a09;
+  font-weight: 700;
+  font-size: 0.875rem;
+  transition: top var(--dur-fast) var(--ease-sola);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Tabular lining digits for prices and nutrition metrics (never Syne old-style) */
+.tabular-price {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.tabular-data {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #0c0a09;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Subtle glass panel (used sparingly on floating controls & nav, never over-applied) */
+.sola-nav-surface {
+  background: rgba(14, 12, 11, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line-subtle);
+}
+
+.sola-control-surface {
+  background: rgba(16, 14, 13, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--line-subtle);
+}
+
+/* Minimal spotlight border effect for craft band */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease-sola);
+  background: radial-gradient(
+    360px circle at var(--mouse-x) var(--mouse-y),
+    var(--spotlight-color, rgba(255, 77, 28, 0.14)),
+    transparent 65%
+  );
+  z-index: 0;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Shimmer beam on primary buttons */
+.shimmer-mask::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 45%;
+  left: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+.shimmer-mask:hover::after {
+  animation: shimmer 700ms var(--ease-sola) forwards;
+}
+
+/* Infinite marquee pause on hover */
+.marquee-track:hover .marquee-content {
+  animation-play-state: paused;
+}
+
+/* Safe area padding helper for mobile bottom sheet / bar */
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Hide scrollbars inside horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

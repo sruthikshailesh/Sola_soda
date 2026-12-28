@@ -1,0 +1,478 @@
+export const FLAVORS = [
+  {
+    id: 'blood-orange',
+    number: '01',
+    name: 'Blood Orange',
+    subtitle: 'Sicilian Citrus & Rosemary',
+    tagline: 'Ruby-bright citrus sharpened by cold rosemary and dry fizz.',
+    description:
+      'Cold-pressed Sicilian blood oranges fused with alpine-filtered sparkling water, rosemary hydrosol, and 9 g of gentle prebiotic fiber. Crisp, bittersweet, and zero syrupy finish.',
+    moodLabel: 'Late Sun',
+    badge: 'Bestseller',
+    priceSingle: 3.5,
+    pricePack12: 36.0,
+    theme: {
+      primary: '#FF4D1C',
+      secondary: '#FF914D',
+      accent: '#FFD07F',
+      darkBg: '#120806',
+      sectionBg: '#230D07',
+      surfaceAlt: '#1B0B07',
+      lightTemp: '#FFD8BD',
+      shadowTint: 'rgba(255, 77, 28, 0.28)',
+      radialGlow: 'rgba(255, 77, 28, 0.28)',
+      lightTint: '#FFB894',
+      labelBgTop: '#FF4D1C',
+      labelBgBottom: '#8C1909',
+      labelInk: '#FFF6EB',
+      labelBand: '#FFD07F',
+      bubbleColor: '#FFE1CC',
+      iceTint: '#FFEDE3',
+      garnishPrimary: '#FF5E2B',
+      garnishSecondary: '#B31B0E',
+      leafColor: '#4E8C57',
+      buttonInk: '#120806',
+    },
+    stats: {
+      calories: 40,
+      sugar: 3,
+      fiber: 9,
+      fruitPct: 18,
+      serveTempC: 2,
+      serveTemp: '2°C',
+      carbonationGV: 4.2,
+      volume: '355 mL',
+    },
+    profile: {
+      sweetness: 48,
+      fizz: 92,
+      tartness: 76,
+      botanical: 64,
+    },
+    notes: ['Ruby Citrus', 'Fresh Rosemary', 'Dry Bitterness'],
+    ingredients: [
+      'Sparkling Glacial Water',
+      'Cold-Pressed Blood Orange',
+      'Organic Agave Inulin',
+      'Rosemary Hydrosol',
+      'Pink Himalayan Salt',
+    ],
+    ingredientDetails: [
+      {
+        name: 'Sparkling Glacial Water',
+        detail: 'Triple-filtered and chilled cold so micro-bubbles hold tightly inside the can.',
+      },
+      {
+        name: 'Cold-Pressed Blood Orange',
+        detail: 'Eighteen percent real Sicilian juice pressed cold for deep berry-citrus tang.',
+      },
+      {
+        name: 'Organic Agave Inulin',
+        detail: 'Plant-derived prebiotic fiber that adds soft body and 9 g per can.',
+      },
+      {
+        name: 'Rosemary Hydrosol',
+        detail: 'Steam-distilled garden herb for a cool, aromatic finish instead of extra sugar.',
+      },
+      {
+        name: 'Pink Himalayan Salt',
+        detail: 'A trace pinch that rounds acidity and lifts every citrus note.',
+      },
+    ],
+  },
+  {
+    id: 'yuzu-lime',
+    number: '02',
+    name: 'Yuzu Lime',
+    subtitle: 'Japanese Yuzu & Key Lime',
+    tagline: 'Cold morning light, electric yuzu peel, and snapping lime fizz.',
+    description:
+      'Rare Kochi Prefecture yuzu juice lifted with bright key lime oil and cool garden mint. Built for sharp, ice-bucket refreshment at our coldest pour.',
+    moodLabel: 'Cold Morning',
+    badge: 'New Release',
+    priceSingle: 3.5,
+    pricePack12: 36.0,
+    theme: {
+      primary: '#7AD91C',
+      secondary: '#2FC46B',
+      accent: '#E9FF7A',
+      darkBg: '#070E09',
+      sectionBg: '#0E1F13',
+      surfaceAlt: '#0B170F',
+      lightTemp: '#E4FFCC',
+      shadowTint: 'rgba(122, 217, 28, 0.24)',
+      radialGlow: 'rgba(122, 217, 28, 0.24)',
+      lightTint: '#C8F58A',
+      labelBgTop: '#6ED41B',
+      labelBgBottom: '#0E4D24',
+      labelInk: '#F4FFE0',
+      labelBand: '#E9FF70',
+      bubbleColor: '#ECFFD1',
+      iceTint: '#EDFFE8',
+      garnishPrimary: '#A5ED2E',
+      garnishSecondary: '#F2E54B',
+      leafColor: '#1E8A4C',
+      buttonInk: '#071209',
+    },
+    stats: {
+      calories: 35,
+      sugar: 2,
+      fiber: 9,
+      fruitPct: 15,
+      serveTempC: 1,
+      serveTemp: '1°C',
+      carbonationGV: 4.4,
+      volume: '355 mL',
+    },
+    profile: {
+      sweetness: 32,
+      fizz: 98,
+      tartness: 92,
+      botanical: 70,
+    },
+    notes: ['Yuzu Peel', 'Key Lime Snap', 'Cool Mint'],
+    ingredients: [
+      'Sparkling Glacial Water',
+      'Kochi Yuzu Juice',
+      'Key Lime Essence',
+      'Chicory Prebiotic Root',
+      'Garden Mint Extract',
+    ],
+    ingredientDetails: [
+      {
+        name: 'Sparkling Glacial Water',
+        detail: 'Charged to 4.4 GV for our sharpest, most crackling sip.',
+      },
+      {
+        name: 'Kochi Yuzu Juice',
+        detail: 'Aromatic Japanese citrus balancing grapefruit bitterness with mandarin lift.',
+      },
+      {
+        name: 'Key Lime Essence',
+        detail: 'Bright cold-pressed lime oil for an unmistakable crisp edge.',
+      },
+      {
+        name: 'Chicory Prebiotic Root',
+        detail: 'Gentle plant fiber supporting gut health with zero added sugar.',
+      },
+      {
+        name: 'Garden Mint Extract',
+        detail: 'A whisper of cooling leaf that stretches the clean finish.',
+      },
+    ],
+  },
+  {
+    id: 'wild-berry',
+    number: '03',
+    name: 'Wild Berry',
+    subtitle: 'Blackberry & Red Hibiscus',
+    tagline: 'Crushed dark blackberries lifted by tart crimson hibiscus petals.',
+    description:
+      'Late-harvest Pacific Northwest blackberries pressed with steep-brewed hibiscus flowers and a twist of lemon zest. Deep ruby, floral, and crisp.',
+    moodLabel: 'Velvet Dusk',
+    badge: 'Fan Favorite',
+    priceSingle: 3.5,
+    pricePack12: 36.0,
+    theme: {
+      primary: '#E12D78',
+      secondary: '#9E2B6B',
+      accent: '#FFB5D8',
+      darkBg: '#12070D',
+      sectionBg: '#260C19',
+      surfaceAlt: '#1B0A13',
+      lightTemp: '#FFD1E6',
+      shadowTint: 'rgba(225, 45, 120, 0.28)',
+      radialGlow: 'rgba(225, 45, 120, 0.26)',
+      lightTint: '#FFA6CF',
+      labelBgTop: '#D6246F',
+      labelBgBottom: '#420A3D',
+      labelInk: '#FFF0F7',
+      labelBand: '#FFB3D9',
+      bubbleColor: '#FFD9EB',
+      iceTint: '#FFEDF5',
+      garnishPrimary: '#A3165B',
+      garnishSecondary: '#E12D78',
+      leafColor: '#4A7C59',
+      buttonInk: '#14060D',
+    },
+    stats: {
+      calories: 45,
+      sugar: 4,
+      fiber: 9,
+      fruitPct: 20,
+      serveTempC: 3,
+      serveTemp: '3°C',
+      carbonationGV: 4.0,
+      volume: '355 mL',
+    },
+    profile: {
+      sweetness: 62,
+      fizz: 86,
+      tartness: 74,
+      botanical: 82,
+    },
+    notes: ['Crushed Blackberry', 'Crimson Hibiscus', 'Soft Lemon'],
+    ingredients: [
+      'Sparkling Glacial Water',
+      'Blackberry Puree',
+      'Hibiscus Petal Infusion',
+      'Organic Cassava Fiber',
+      'Squeezed Lemon Juice',
+    ],
+    ingredientDetails: [
+      {
+        name: 'Sparkling Glacial Water',
+        detail: 'Moderately sparkling to let plush dark-berry aromatics breathe.',
+      },
+      {
+        name: 'Blackberry Puree',
+        detail: 'Twenty percent pressed fruit for real color and juicy depth.',
+      },
+      {
+        name: 'Hibiscus Petal Infusion',
+        detail: 'Cold-steeped flowers bringing crisp cranberry-like tartness.',
+      },
+      {
+        name: 'Organic Cassava Fiber',
+        detail: 'Smooth soluble fiber contributing 9 g per can with no chalkiness.',
+      },
+      {
+        name: 'Squeezed Lemon Juice',
+        detail: 'Fresh citrus acidity keeping every sip bright and dry.',
+      },
+    ],
+  },
+  {
+    id: 'white-peach',
+    number: '04',
+    name: 'White Peach',
+    subtitle: 'Orchard Peach & Fresh Ginger',
+    tagline: 'Velvet orchard peach followed by a warm snap of pressed ginger.',
+    description:
+      'Aromatic white peaches cold-blended with fiery Peruvian ginger root and a drop of crisp white grape must. Silky first sip, tingling finish.',
+    moodLabel: 'Golden Hour',
+    badge: 'Limited Batch',
+    priceSingle: 3.75,
+    pricePack12: 38.0,
+    theme: {
+      primary: '#FF8457',
+      secondary: '#FFB76B',
+      accent: '#FFE5B8',
+      darkBg: '#120A07',
+      sectionBg: '#26140D',
+      surfaceAlt: '#1D100B',
+      lightTemp: '#FFE7CF',
+      shadowTint: 'rgba(255, 132, 87, 0.26)',
+      radialGlow: 'rgba(255, 132, 87, 0.26)',
+      lightTint: '#FFCCA8',
+      labelBgTop: '#FF8C61',
+      labelBgBottom: '#8A3022',
+      labelInk: '#FFF8F1',
+      labelBand: '#FFE5B4',
+      bubbleColor: '#FFECDC',
+      iceTint: '#FFF2E8',
+      garnishPrimary: '#FF9B70',
+      garnishSecondary: '#D1A062',
+      leafColor: '#5B8F52',
+      buttonInk: '#140A06',
+    },
+    stats: {
+      calories: 45,
+      sugar: 4,
+      fiber: 9,
+      fruitPct: 22,
+      serveTempC: 3,
+      serveTemp: '3°C',
+      carbonationGV: 3.9,
+      volume: '355 mL',
+    },
+    profile: {
+      sweetness: 68,
+      fizz: 84,
+      tartness: 52,
+      botanical: 78,
+    },
+    notes: ['White Peach', 'Ginger Heat', 'Honeyed Finish'],
+    ingredients: [
+      'Sparkling Glacial Water',
+      'White Peach Juice',
+      'Cold-Pressed Ginger',
+      'Jerusalem Artichoke Inulin',
+      'White Grape Must',
+    ],
+    ingredientDetails: [
+      {
+        name: 'Sparkling Glacial Water',
+        detail: 'Fine, gentle bubbles that preserve delicate stone-fruit perfume.',
+      },
+      {
+        name: 'White Peach Juice',
+        detail: 'Our highest fruit content at 22% for silky, fragrant sweetness.',
+      },
+      {
+        name: 'Cold-Pressed Ginger',
+        detail: 'Freshly milled root delivering a clean, warming tingle.',
+      },
+      {
+        name: 'Jerusalem Artichoke Inulin',
+        detail: 'Balanced prebiotic fiber for everyday gut comfort.',
+      },
+      {
+        name: 'White Grape Must',
+        detail: 'A soft touch of orchard acidity to round out the finish.',
+      },
+    ],
+  },
+  {
+    id: 'midnight-cola',
+    number: '05',
+    name: 'Midnight Cola',
+    subtitle: 'Botanical Cola & Smoked Vanilla',
+    tagline: 'Late-bar spice, real kola nut, and smoked vanilla in cold metal.',
+    description:
+      'Real kola nut extract layered with Madagascar vanilla bean, charred orange peel, Sri Lankan cinnamon, and sea salt. Classic cola depth—zero crash.',
+    moodLabel: 'After Hours',
+    badge: 'Signature',
+    priceSingle: 3.75,
+    pricePack12: 38.0,
+    theme: {
+      primary: '#E0A443',
+      secondary: '#A66A24',
+      accent: '#FFE5AD',
+      darkBg: '#090705',
+      sectionBg: '#17110B',
+      surfaceAlt: '#110D09',
+      lightTemp: '#F7D9A1',
+      shadowTint: 'rgba(224, 164, 67, 0.24)',
+      radialGlow: 'rgba(224, 164, 67, 0.22)',
+      lightTint: '#F2CC85',
+      labelBgTop: '#241B14',
+      labelBgBottom: '#0D0906',
+      labelInk: '#F7E7C8',
+      labelBand: '#E0A443',
+      bubbleColor: '#F7E2B8',
+      iceTint: '#F5ECDC',
+      garnishPrimary: '#C98A32',
+      garnishSecondary: '#3B2314',
+      leafColor: '#A66A24',
+      buttonInk: '#0F0A05',
+    },
+    stats: {
+      calories: 35,
+      sugar: 3,
+      fiber: 9,
+      fruitPct: 12,
+      serveTempC: 2,
+      serveTemp: '2°C',
+      carbonationGV: 4.3,
+      volume: '355 mL',
+    },
+    profile: {
+      sweetness: 56,
+      fizz: 95,
+      tartness: 44,
+      botanical: 96,
+    },
+    notes: ['Kola Nut', 'Smoked Vanilla', 'Charred Orange'],
+    ingredients: [
+      'Sparkling Glacial Water',
+      'Kola Nut Infusion',
+      'Madagascar Vanilla Bean',
+      'Cinnamon & Clove Oil',
+      'Caramelized Citrus Peel',
+    ],
+    ingredientDetails: [
+      {
+        name: 'Sparkling Glacial Water',
+        detail: 'High carbonation at 4.3 GV for that classic crisp soda bite.',
+      },
+      {
+        name: 'Kola Nut Infusion',
+        detail: 'Real botanical spice extract without phosphoric acid or syrup.',
+      },
+      {
+        name: 'Madagascar Vanilla Bean',
+        detail: 'Whole-bean warmth giving a rounded, smoky aroma.',
+      },
+      {
+        name: 'Cinnamon & Clove Oil',
+        detail: 'Tiny apothecary doses for depth reminiscent of vintage fountain cola.',
+      },
+      {
+        name: 'Caramelized Citrus Peel',
+        detail: 'Lightly roasted orange oil that lifts the dark spice base.',
+      },
+    ],
+  },
+];
+
+/**
+ * Exact ranges derived directly from FLAVORS so marketing claims never contradict product specs.
+ */
+export const FLAVOR_RANGES = (() => {
+  const cals = FLAVORS.map((f) => f.stats.calories);
+  const sugars = FLAVORS.map((f) => f.stats.sugar);
+  const fibers = FLAVORS.map((f) => f.stats.fiber);
+  const temps = FLAVORS.map((f) => f.stats.serveTempC);
+  const minCal = Math.min(...cals);
+  const maxCal = Math.max(...cals);
+  const minSugar = Math.min(...sugars);
+  const maxSugar = Math.max(...sugars);
+  const minFiber = Math.min(...fibers);
+  const maxFiber = Math.max(...fibers);
+  const minTemp = Math.min(...temps);
+  const maxTemp = Math.max(...temps);
+  return {
+    calories: minCal === maxCal ? `${minCal}` : `${minCal}–${maxCal}`,
+    sugar: minSugar === maxSugar ? `${minSugar} g` : `${minSugar}–${maxSugar} g`,
+    fiber: minFiber === maxFiber ? `${minFiber} g` : `${minFiber}–${maxFiber} g`,
+    serveTemp: minTemp === maxTemp ? `${minTemp}°C` : `${minTemp}–${maxTemp}°C`,
+  };
+})();
+
+export const MARQUEE_ITEMS = [
+  'Cold-pressed fruit',
+  `${FLAVOR_RANGES.sugar} fruit sugar`,
+  `${FLAVOR_RANGES.fiber} prebiotic fiber`,
+  `${FLAVOR_RANGES.calories} calories`,
+  'Zero artificial sweeteners',
+  'Recyclable aluminum',
+  `Best served at ${FLAVOR_RANGES.serveTemp}`,
+  'Small-batch crafted',
+];
+
+export const PACK_PRESETS = [
+  {
+    id: 'citrus',
+    label: 'Citrus Lovers',
+    counts: {
+      'blood-orange': 6,
+      'yuzu-lime': 6,
+      'wild-berry': 0,
+      'white-peach': 0,
+      'midnight-cola': 0,
+    },
+  },
+  {
+    id: 'dark-bold',
+    label: 'Dark & Bold',
+    counts: {
+      'blood-orange': 0,
+      'yuzu-lime': 0,
+      'wild-berry': 6,
+      'white-peach': 0,
+      'midnight-cola': 6,
+    },
+  },
+  {
+    id: 'one-of-each',
+    label: 'One of Everything',
+    counts: {
+      'blood-orange': 3,
+      'yuzu-lime': 3,
+      'wild-berry': 2,
+      'white-peach': 2,
+      'midnight-cola': 2,
+    },
+  },
+];

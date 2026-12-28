@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="glow" cx="68%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#FF4D1C" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0B0605" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="can" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7A1308"/>
+      <stop offset="30%" stop-color="#FF5E2B"/>
+      <stop offset="65%" stop-color="#FF4D1C"/>
+      <stop offset="100%" stop-color="#5E0E06"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8A929C"/>
+      <stop offset="38%" stop-color="#F6F8FA"/>
+      <stop offset="100%" stop-color="#6B727C"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0B0605"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <text x="90" y="195" font-family="system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="6" fill="#FFD07F">SOLA SPARKLING DRINKS</text>
+  <text x="90" y="320" font-family="system-ui, sans-serif" font-size="96" font-weight="800" fill="#FFFFFF">Real fruit.</text>
+  <text x="90" y="420" font-family="Georgia, serif" font-style="italic" font-size="96" font-weight="600" fill="#FFB088">Ice-cold fizz.</text>
+  <text x="90" y="495" font-family="system-ui, sans-serif" font-size="28" fill="#D4CFCB">35–45 cal • 2–4g fruit sugar • 9g prebiotic fiber</text>
+  <g transform="translate(830,115)">
+    <rect x="28" y="0" width="164" height="16" rx="8" fill="url(#rim)"/>
+    <rect x="10" y="16" width="200" height="360" rx="22" fill="url(#can)"/>
+    <rect x="24" y="376" width="172" height="14" rx="7" fill="url(#rim)"/>
+    <text x="110" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="56" font-weight="800" fill="#FFF6EB">SOLA</text>
+    <circle cx="110" cy="220" r="46" fill="#FFD07F" opacity="0.92"/>
+    <circle cx="110" cy="220" r="36" fill="#B31B0E"/>
+    <text x="110" y="320" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#FFF6EB">BLOOD ORANGE</text>
+  </g>
+</svg>
