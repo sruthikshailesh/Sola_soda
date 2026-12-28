@@ -13,6 +13,7 @@ import {
 } from '../utils/pricing';
 import { playCrateDrop, playCrateLift } from '../utils/sound';
 import { useReducedMotionPreference } from '../utils/hooks';
+import { stage, useAnchor } from '../stage/store';
 
 /**
  * Top-down realistic brushed aluminum can lid with rim, recessed deck, sip score, rivet, and colored tab.
@@ -68,13 +69,11 @@ export function PackBuilder({
   activeFlavor,
   onAddCustomPack,
   soundEnabled,
+  slots,
+  setSlots,
+  stageOk,
 }) {
-  // Stable 12-slot array keeps filled slots in place when other flavors change!
-  const [slots, setSlots] = useState([
-    'blood-orange', 'blood-orange', 'blood-orange', 'yuzu-lime',
-    'yuzu-lime', 'yuzu-lime', 'wild-berry', 'wild-berry',
-    'white-peach', 'white-peach', 'midnight-cola', 'midnight-cola',
-  ]);
+  const crateRef = useAnchor('crate');
   const [subscribe, setSubscribe] = useState(true);
   const [justAdded, setJustAdded] = useState(false);
 
@@ -180,26 +179,17 @@ export function PackBuilder({
   return (
     <section
       id="builder"
-      className="relative py-[var(--space-section)]"
-      style={{ backgroundColor: activeFlavor.theme.darkBg }}
+      className="relative"
     >
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <div className="mb-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+      <div className="section-bg" style={{ backgroundColor: activeFlavor.theme.darkBg }} />
+      <div className="mx-auto max-w-[1400px] px-5 py-[var(--space-section)] lg:px-10">
+        <div className="section-content mb-8 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-3)]">
-              Build your case
-            </div>
             <h2
-              className="mt-2 font-display font-extrabold leading-[1.02] tracking-[-0.03em] text-white"
+              className="font-display font-extrabold leading-[0.94] tracking-[-0.045em] text-white"
               style={{ fontSize: 'var(--text-h2)' }}
             >
-              Mix a{' '}
-              <span
-                className="font-serif italic font-semibold transition-colors duration-slow"
-                style={{ color: activeFlavor.theme.lightTint }}
-              >
-                12-pack.
-              </span>
+              Pack your own twelve
             </h2>
           </div>
 
@@ -226,30 +216,22 @@ export function PackBuilder({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
           {/* LEFT: Flavor rows */}
-          <div className="space-y-3 lg:col-span-6">
+          <div className="section-content lg:col-span-5">
             {flavors.map((f) => {
               const qty = counts[f.id] || 0;
               return (
                 <div
                   key={f.id}
-                  className={cn(
-                    'flex items-center justify-between gap-4 rounded-[var(--radius-md)] border px-4 py-3.5 transition-colors duration-fast',
-                    qty > 0
-                      ? 'border-white/25 bg-white/[0.06]'
-                      : 'border-white/10 bg-white/[0.02]'
-                  )}
+                  className="flex items-center justify-between gap-4 border-b border-white/15 py-4"
                 >
                   <div className="flex min-w-0 items-center gap-3.5">
                     <span
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[13px] font-bold text-white"
-                      style={{
-                        background: `linear-gradient(155deg, ${f.theme.labelBgTop}, ${f.theme.labelBgBottom})`,
-                      }}
-                    >
-                      <span className="tabular-data">{f.number}</span>
-                    </span>
+                      aria-hidden="true"
+                      className="h-10 w-10 shrink-0 rounded-full border-[3px] border-white/70"
+                      style={{ backgroundColor: f.id === 'midnight-cola' ? '#3b1c0a' : f.theme.primary }}
+                    />
                     <div className="min-w-0">
                       <div className="truncate font-serif text-lg font-bold text-white">
                         {f.name}
@@ -298,56 +280,59 @@ export function PackBuilder({
               );
             })}
 
-            {remaining === 0 && (
-              <p className="pt-1 text-[13px] text-[var(--ink-3)]">
-                Crate is full (12 of 12). Tap any lid in the crate or a minus button to swap a flavor.
-              </p>
-            )}
           </div>
 
-          {/* RIGHT: Top-Down 4x3 Aluminum Can Crate */}
-          <div className="lg:col-span-6">
-            <div className="flex h-full flex-col justify-between rounded-[var(--radius-lg)] border border-white/14 bg-white/[0.03] p-5 sm:p-7">
-              <div>
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-2)]">
-                    Your crate
-                  </span>
-                  <span className="tabular-price text-[14px] font-bold text-white">
-                    {totalCans} / {PACK_SIZE} cans
-                  </span>
+          <div className="order-first lg:order-last lg:col-span-7">
+            <div
+              ref={crateRef}
+              role="group"
+              aria-label={`Your crate, ${totalCans} of ${PACK_SIZE} cans`}
+              className="relative h-[84vw] max-h-[58svh] min-h-[300px] w-full lg:h-[62svh]"
+            >
+              {stageOk ? (
+                <div className="absolute inset-0 z-20">
+                  {slots.map((id, i) => (
+                    <button
+                      key={i}
+                      ref={(el) => (stage.slotButtons[i] = el)}
+                      type="button"
+                      disabled={!id}
+                      onClick={() => {
+                        removeAtSlot(i);
+                        stage.hoveredCan = -1;
+                      }}
+                      onPointerEnter={() => (stage.hoveredCan = i)}
+                      onPointerLeave={() => (stage.hoveredCan = -1)}
+                      onFocus={() => (stage.hoveredCan = i)}
+                      onBlur={() => (stage.hoveredCan = -1)}
+                      aria-label={id ? `Take out ${flavorMap[id].name}, slot ${i + 1}` : `Slot ${i + 1} is empty`}
+                      className="absolute left-0 top-0 h-[24%] w-[17%] rounded-full"
+                    />
+                  ))}
                 </div>
-
-                {/* Tactile corrugated-style top-down tray */}
-                <div
-                  className="mt-5 grid grid-cols-4 gap-2.5 rounded-[var(--radius-md)] border border-white/14 bg-black/45 p-3.5 shadow-inner sm:gap-3.5 sm:p-5"
-                  aria-label="Crate slots, click any filled lid to remove it"
-                >
-                  {slots.map((flavorId, idx) => {
-                    const flavor = flavorId ? flavorMap[flavorId] : null;
-                    return (
-                      <div
-                        key={idx}
-                        className="relative flex aspect-square items-center justify-center rounded-full border border-dashed border-white/16 bg-white/[0.02]"
-                      >
-                        <AnimatePresence>
-                          {flavor && (
-                            <TopDownCanLid
-                              key={`${idx}-${flavor.id}`}
-                              flavor={flavor}
-                              slotIndex={idx}
-                              onRemove={() => removeAtSlot(idx)}
-                            />
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    );
-                  })}
+              ) : (
+                <div className="mx-auto grid h-full max-w-md grid-cols-4 content-center gap-3">
+                  {slots.map((id, i) => (
+                    <div key={i} className="relative flex aspect-square items-center justify-center rounded-full border border-dashed border-white/20">
+                      <AnimatePresence>
+                        {id && <TopDownCanLid key={`${i}-${id}`} flavor={flavorMap[id]} slotIndex={i} onRemove={() => removeAtSlot(i)} />}
+                      </AnimatePresence>
+                    </div>
+                  ))}
                 </div>
-              </div>
+              )}
+            </div>
+            <p className="section-content mt-2 text-center text-[14px] text-[var(--ink-2)]">
+              {remaining === 0 ? 'Full crate. Tap a can to take it out.' : `${totalCans} of ${PACK_SIZE} cans packed`}
+            </p>
+          </div>
+        </div>
 
+        <div className="section-content mx-auto mt-8 max-w-xl">
+          <div>
+            <div>
               {/* Frequency toggle + live weighted price */}
-              <div className="mt-6 space-y-4">
+              <div className="space-y-4">
                 <div
                   role="radiogroup"
                   aria-label="Purchase frequency"

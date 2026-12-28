@@ -2,29 +2,45 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Lenis from 'lenis';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check } from 'lucide-react';
-import { FLAVORS, MARQUEE_ITEMS } from './data/flavors';
+import { FLAVORS } from './data/flavors';
 import { PLACEHOLDER_REVIEWS } from './data/reviews';
 import { Preloader } from './components/Preloader';
-import { Navbar, PromoRibbon } from './components/Navbar';
+import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { FlavorShowcase } from './components/FlavorShowcase';
 import { InsideTheCan } from './components/InsideTheCan';
-import { IngredientsBento } from './components/IngredientsBento';
+import { SugarSection } from './components/SugarSection';
 import { PackBuilder } from './components/PackBuilder';
 import { ReviewsSection } from './components/ReviewsSection';
 import { ClosingLineup } from './components/ClosingLineup';
 import { CartDrawer } from './components/CartDrawer';
 import { MobileBuyBar } from './components/MobileBuyBar';
 import { Footer } from './components/Footer';
-import { Marquee } from './components/ui/Marquee';
+import { stage, startCrack } from './stage/store';
 import {
   buildFlavorPackId,
   calculateFlavorPackPrice,
   calculateLinePrice,
 } from './utils/pricing';
 import { setLenisInstance, scrollToTarget } from './utils/scroll';
-import { readStorage, writeStorage, useReducedMotionPreference } from './utils/hooks';
+import { readStorage, writeStorage, useReducedMotionPreference, useIsMobile } from './utils/hooks';
 import { playCanOpen, playCanSeal, playFlavorPop, playCartChime } from './utils/sound';
+
+const StageCanvas = React.lazy(() => import('./stage/StageCanvas'));
+
+function hasWebGL() {
+  try {
+    return Boolean(document.createElement('canvas').getContext('webgl2'));
+  } catch {
+    return false;
+  }
+}
+
+const STARTER_CRATE = [
+  'blood-orange', 'yuzu-lime', 'wild-berry', 'white-peach',
+  'midnight-cola', 'blood-orange', 'yuzu-lime', 'wild-berry',
+  'white-peach', 'midnight-cola', 'blood-orange', 'yuzu-lime',
+];
 
 const CART_STORAGE_KEY = 'sola-cart-v1';
 const SOUND_STORAGE_KEY = 'sola-sound-v1';
@@ -47,7 +63,18 @@ export default function App() {
   const reduced = useReducedMotionPreference();
   const [activeFlavor, setActiveFlavor] = useState(FLAVORS[0]);
   const [isOpen, setIsOpen] = useState(false);
-  const [crackSeqId, setCrackSeqId] = useState(0);
+  const isMobile = useIsMobile(768);
+
+  // 3D stage status. Sections fall back to flat artwork if WebGL is missing or fails.
+  const [stageOk, setStageOk] = useState(hasWebGL);
+  const [stageReady, setStageReady] = useState(false);
+  const [ringIndex, setRingIndex] = useState(-1);
+  const [slots, setSlots] = useState(STARTER_CRATE);
+  const pinned = stageOk && !reduced;
+
+  const chosenIndex = FLAVORS.findIndex((f) => f.id === activeFlavor.id);
+  const displayIndex = ringIndex < 0 ? chosenIndex : ringIndex;
+  const displayFlavor = FLAVORS[displayIndex];
   const [preloaderDone, setPreloaderDone] = useState(false);
 
   // Sound starts OFF by default; choice persists in localStorage
@@ -117,7 +144,7 @@ export default function App() {
   // Sync dynamic CSS mood tokens per flavor
   useEffect(() => {
     const root = document.documentElement;
-    const t = activeFlavor.theme;
+    const t = displayFlavor.theme;
     root.style.setProperty('--accent', t.primary);
     root.style.setProperty('--accent-bright', t.accent);
     root.style.setProperty('--accent-soft', t.radialGlow);
@@ -127,7 +154,14 @@ export default function App() {
     root.style.setProperty('--shadow-tint', t.shadowTint);
     root.style.setProperty('--light-temp', t.lightTemp);
     root.style.setProperty('--button-ink', t.buttonInk);
-  }, [activeFlavor]);
+  }, [displayFlavor]);
+
+  useEffect(() => {
+    stage.isOpen = isOpen;
+  }, [isOpen]);
+
+  const handleStageReady = useCallback(() => setStageReady(true), []);
+  const handleStageFail = useCallback(() => setStageOk(false), []);
 
   const announce = useCallback((msg) => {
     setLiveMessage('');
@@ -163,16 +197,6 @@ export default function App() {
     [soundEnabled, announce]
   );
 
-  const handleInspectIn3D = useCallback(
-    (flavor) => {
-      setActiveFlavor(flavor);
-      setIsOpen(false);
-      playFlavorPop(soundEnabled);
-      scrollToTarget('#top');
-    },
-    [soundEnabled]
-  );
-
   const handleCrackOpen = useCallback(() => {
     // Enable sound gently on the first deliberate Crack Open click if user never manually muted it
     if (!soundTouchedRef.current && !soundEnabled) {
@@ -180,12 +204,13 @@ export default function App() {
       setSoundEnabled(true);
     }
     setIsOpen(true);
-    setCrackSeqId((k) => k + 1);
+    startCrack();
     announce(`Opening ${activeFlavor.name} can`);
   }, [soundEnabled, activeFlavor.name, announce]);
 
-  const handleSealSnap = useCallback(() => {
-    playCanOpen(soundTouchedRef.current ? soundEnabled : true);
+  // Fired by the 3D stage at the exact moment the tab gives
+  const handleSnap = useCallback(() => {
+    playCanOpen(soundEnabled);
   }, [soundEnabled]);
 
   const handleSealCan = useCallback(() => {
@@ -280,10 +305,7 @@ export default function App() {
   const cartCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
 
   return (
-    <div
-      className="relative min-h-screen text-white transition-colors duration-slow ease-sola"
-      style={{ backgroundColor: activeFlavor.theme.darkBg }}
-    >
+    <div className="relative min-h-screen bg-[var(--bg-stage)] text-white">
       {/* Keyboard skip link */}
       <a href="#main-content" className="skip-link">
         Skip to content
@@ -298,7 +320,7 @@ export default function App() {
 
       <Navbar
         flavors={FLAVORS}
-        activeFlavor={activeFlavor}
+        activeFlavor={displayFlavor}
         onSelectFlavor={handleSelectFlavor}
         cartCount={cartCount}
         onOpenCart={() => setCartOpen(true)}
@@ -307,68 +329,60 @@ export default function App() {
         onToggleSound={handleToggleSound}
       />
 
-      <main id="main-content" className="relative z-10">
-        <PromoRibbon activeFlavor={activeFlavor} />
+      {stageOk && (
+        <React.Suspense fallback={null}>
+          <StageCanvas
+            flavors={FLAVORS}
+            chosenIndex={chosenIndex}
+            displayFlavor={displayFlavor}
+            slots={slots}
+            sugarGrams={activeFlavor.stats.sugar}
+            reduced={reduced}
+            isMobile={isMobile}
+            onReady={handleStageReady}
+            onFail={handleStageFail}
+            onSnap={handleSnap}
+            onDisplay={setRingIndex}
+          />
+        </React.Suspense>
+      )}
 
+      {/* No z-index here: section backgrounds must slide under the 3D stage */}
+      <main id="main-content">
         <HeroSection
           flavors={FLAVORS}
           activeFlavor={activeFlavor}
+          stageReady={stageOk && stageReady}
           onSelectFlavor={handleSelectFlavor}
           onCrackOpen={handleCrackOpen}
           onSealCan={handleSealCan}
-          onSealSnap={handleSealSnap}
           isOpen={isOpen}
-          crackSeqId={crackSeqId}
           onAddPack={handleAddFlavorPack}
         />
-
-        {/* Derived Range Marquee Ribbon (accurate across all 5 flavors) */}
-        <div
-          className="relative z-20 overflow-hidden border-y border-white/12 py-3.5"
-          style={{ backgroundColor: activeFlavor.theme.surfaceAlt }}
-        >
-          <Marquee duration="36s" gap="2.5rem">
-            {MARQUEE_ITEMS.map((text) => (
-              <span
-                key={text}
-                className="flex items-center gap-6 whitespace-nowrap text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-2)]"
-              >
-                <span>{text}</span>
-                <span
-                  className="h-1.5 w-1.5 rounded-full"
-                  style={{ backgroundColor: activeFlavor.theme.accent }}
-                  aria-hidden="true"
-                />
-              </span>
-            ))}
-          </Marquee>
-        </div>
-
         <FlavorShowcase
           flavors={FLAVORS}
-          activeFlavor={activeFlavor}
-          onSelectFlavor={handleSelectFlavor}
-          onInspectIn3D={handleInspectIn3D}
+          chosenIndex={chosenIndex}
+          displayIndex={displayIndex}
+          pinned={pinned}
           onAddPack={handleAddFlavorPack}
         />
-
-        <InsideTheCan activeFlavor={activeFlavor} />
-
-        <IngredientsBento activeFlavor={activeFlavor} />
-
+        <InsideTheCan activeFlavor={activeFlavor} pinned={pinned} stageOk={stageOk} />
+        <SugarSection activeFlavor={activeFlavor} stageOk={stageOk} />
         <PackBuilder
           flavors={FLAVORS}
           activeFlavor={activeFlavor}
+          slots={slots}
+          setSlots={setSlots}
+          stageOk={stageOk}
           onAddCustomPack={addItemToCart}
           soundEnabled={soundEnabled}
         />
-
         <ReviewsSection reviews={PLACEHOLDER_REVIEWS} activeFlavor={activeFlavor} />
-
         <ClosingLineup
           flavors={FLAVORS}
           activeFlavor={activeFlavor}
           onSelectFlavor={handleSelectFlavor}
+          stageOk={stageOk}
         />
       </main>
 
@@ -381,6 +395,7 @@ export default function App() {
 
       <MobileBuyBar
         activeFlavor={activeFlavor}
+        pinned={pinned}
         onAddPack={handleAddFlavorPack}
         hidden={cartOpen}
       />

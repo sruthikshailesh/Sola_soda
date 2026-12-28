@@ -4,7 +4,8 @@
  */
 let lenisInstance = null;
 
-export const NAV_OFFSET = -88;
+// Every section starts with enough padding to clear the floating navbar
+export const NAV_OFFSET = 0;
 
 export function setLenisInstance(instance) {
   lenisInstance = instance;

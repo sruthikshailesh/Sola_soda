@@ -34,15 +34,15 @@
     --text-base: clamp(1rem, 0.96rem + 0.16vw, 1.0625rem);
     --text-lg: clamp(1.125rem, 1.05rem + 0.32vw, 1.375rem);
     --text-h3: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
-    --text-h2: clamp(2.15rem, 1.55rem + 2.8vw, 4.1rem);
-    --text-hero: clamp(2.35rem, 1.4rem + 4.3vw, 4.8rem);
+    --text-h2: clamp(2.1rem, 1.3rem + 3.6vw, 5rem);
+    --text-hero: min(13vw, 32svh);
 
     /* Radii & Spacing */
     --radius-sm: 0.75rem;
     --radius-md: 1.25rem;
     --radius-lg: 1.75rem;
     --radius-pill: 999px;
-    --space-section: clamp(4.25rem, 3rem + 5vw, 7.5rem);
+    --space-section: clamp(5.75rem, 3rem + 5vw, 7.5rem);
 
     /* Single easing family & three durations */
     --ease-sola: cubic-bezier(0.22, 1, 0.36, 1);
@@ -58,7 +58,7 @@
   html {
     background-color: var(--bg-stage);
     color: var(--ink-1);
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
     font-size: 16px;
     overflow-x: clip;
   }
@@ -111,12 +111,12 @@
 
 /* Tabular lining digits for prices and nutrition metrics (never Syne old-style) */
 .tabular-price {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
   font-variant-numeric: lining-nums tabular-nums;
 }
 
 .tabular-data {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
   font-variant-numeric: lining-nums tabular-nums;
 }
 
@@ -150,33 +150,6 @@
   border: 1px solid var(--line-subtle);
 }
 
-/* Minimal spotlight border effect for craft band */
-.spotlight-card {
-  position: relative;
-  overflow: hidden;
-  --mouse-x: 50%;
-  --mouse-y: 50%;
-}
-
-.spotlight-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--dur-med) var(--ease-sola);
-  background: radial-gradient(
-    360px circle at var(--mouse-x) var(--mouse-y),
-    var(--spotlight-color, rgba(255, 77, 28, 0.14)),
-    transparent 65%
-  );
-  z-index: 0;
-}
-
-.spotlight-card:hover::before {
-  opacity: 1;
-}
-
 /* Shimmer beam on primary buttons */
 .shimmer-mask::after {
   content: '';
@@ -193,11 +166,6 @@
   animation: shimmer 700ms var(--ease-sola) forwards;
 }
 
-/* Infinite marquee pause on hover */
-.marquee-track:hover .marquee-content {
-  animation-play-state: paused;
-}
-
 /* Safe area padding helper for mobile bottom sheet / bar */
 .pb-safe {
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
@@ -210,4 +178,29 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/*
+ * Page layers. Section backgrounds sit under the fixed 3D stage and content sits above it,
+ * so a section must never create its own stacking context (no z-index, transform or opacity on it).
+ */
+.section-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transition: background-color var(--dur-slow) var(--ease-sola);
+}
+.section-content {
+  position: relative;
+  z-index: 20;
+}
+
+.name-in {
+  animation: name-in 480ms var(--ease-sola) both;
+}
+@keyframes name-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.18em);
+  }
 }

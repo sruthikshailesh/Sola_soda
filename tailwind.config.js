@@ -3,11 +3,12 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
   theme: {
     extend: {
+      // Allow every whole-number opacity step (border-white/12, bg-white/6 ...)
+      opacity: Object.fromEntries(Array.from({ length: 101 }, (_, i) => [i, `${i / 100}`])),
       fontFamily: {
-        display: ['"Syne"', 'sans-serif'],
-        serif: ['"Fraunces"', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        display: ['"Syne Variable"', 'sans-serif'],
+        serif: ['"Fraunces Variable"', 'Georgia', 'serif'],
+        sans: ['"Plus Jakarta Sans Variable"', 'system-ui', 'sans-serif'],
       },
       transitionTimingFunction: {
         sola: 'cubic-bezier(0.22, 1, 0.36, 1)',
@@ -18,14 +19,9 @@ export default {
         slow: '700ms',
       },
       animation: {
-        marquee: 'marquee var(--duration, 32s) linear infinite',
         shimmer: 'shimmer 700ms cubic-bezier(0.22, 1, 0.36, 1)',
       },
       keyframes: {
-        marquee: {
-          from: { transform: 'translateX(0)' },
-          to: { transform: 'translateX(calc(-100% - var(--gap, 2rem)))' },
-        },
         shimmer: {
           '0%': { transform: 'translateX(-140%) skewX(-20deg)' },
           '100%': { transform: 'translateX(220%) skewX(-20deg)' },
