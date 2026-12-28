@@ -114,7 +114,7 @@ export function Navbar({
               onClick={onToggleSound}
               aria-pressed={soundEnabled}
               aria-label={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[var(--ink-2)] transition-colors duration-fast hover:border-white/25 hover:text-white"
+              className="hidden h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[var(--ink-2)] min-[360px]:flex transition-colors duration-fast hover:border-white/25 hover:text-white"
             >
               {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
             </button>
@@ -259,19 +259,5 @@ export function Navbar({
         )}
       </AnimatePresence>
     </>
-  );
-}
-
-export function PromoRibbon({ activeFlavor }) {
-  return (
-    <div className="relative z-20 flex min-h-[34px] items-center justify-center px-4 pt-[72px] text-center text-[12px] font-medium text-[var(--ink-2)] sm:pt-[80px]">
-      <span>
-        Free chilled shipping over $45 · Code{' '}
-        <strong className="font-bold text-white" style={{ color: activeFlavor.theme.accent }}>
-          {PROMO_CODE}
-        </strong>{' '}
-        for 10% off
-      </span>
-    </div>
   );
 }

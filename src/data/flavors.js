@@ -17,6 +17,7 @@ export const FLAVORS = [
       accent: '#FFD07F',
       darkBg: '#120806',
       sectionBg: '#230D07',
+      flood: '#FFC266',
       surfaceAlt: '#1B0B07',
       lightTemp: '#FFD8BD',
       shadowTint: 'rgba(255, 77, 28, 0.28)',
@@ -98,6 +99,7 @@ export const FLAVORS = [
       accent: '#E9FF7A',
       darkBg: '#070E09',
       sectionBg: '#0E1F13',
+      flood: '#DDF263',
       surfaceAlt: '#0B170F',
       lightTemp: '#E4FFCC',
       shadowTint: 'rgba(122, 217, 28, 0.24)',
@@ -179,6 +181,7 @@ export const FLAVORS = [
       accent: '#FFB5D8',
       darkBg: '#12070D',
       sectionBg: '#260C19',
+      flood: '#FF9FCC',
       surfaceAlt: '#1B0A13',
       lightTemp: '#FFD1E6',
       shadowTint: 'rgba(225, 45, 120, 0.28)',
@@ -260,6 +263,7 @@ export const FLAVORS = [
       accent: '#FFE5B8',
       darkBg: '#120A07',
       sectionBg: '#26140D',
+      flood: '#FFC7A3',
       surfaceAlt: '#1D100B',
       lightTemp: '#FFE7CF',
       shadowTint: 'rgba(255, 132, 87, 0.26)',
@@ -341,6 +345,7 @@ export const FLAVORS = [
       accent: '#FFE5AD',
       darkBg: '#090705',
       sectionBg: '#17110B',
+      flood: '#DDAE68',
       surfaceAlt: '#110D09',
       lightTemp: '#F7D9A1',
       shadowTint: 'rgba(224, 164, 67, 0.24)',
@@ -429,17 +434,6 @@ export const FLAVOR_RANGES = (() => {
     serveTemp: minTemp === maxTemp ? `${minTemp}°C` : `${minTemp}–${maxTemp}°C`,
   };
 })();
-
-export const MARQUEE_ITEMS = [
-  'Cold-pressed fruit',
-  `${FLAVOR_RANGES.sugar} fruit sugar`,
-  `${FLAVOR_RANGES.fiber} prebiotic fiber`,
-  `${FLAVOR_RANGES.calories} calories`,
-  'Zero artificial sweeteners',
-  'Recyclable aluminum',
-  `Best served at ${FLAVOR_RANGES.serveTemp}`,
-  'Small-batch crafted',
-];
 
 export const PACK_PRESETS = [
   {

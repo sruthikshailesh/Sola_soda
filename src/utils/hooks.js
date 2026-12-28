@@ -34,23 +34,6 @@ export function useIsMobile(breakpoint = 768) {
   return isMobile;
 }
 
-export function useInViewport(ref, rootMargin = '120px') {
-  const [inView, setInView] = useState(true);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const obs = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { rootMargin }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [ref, rootMargin]);
-
-  return inView;
-}
-
 export function usePageVisible() {
   const [visible, setVisible] = useState(() =>
     typeof document === 'undefined' ? true : document.visibilityState === 'visible'

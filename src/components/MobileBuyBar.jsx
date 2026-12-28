@@ -8,7 +8,7 @@ import { useReducedMotionPreference } from '../utils/hooks';
  * Sticky mobile bottom buy bar.
  * Shown once scrolled past the hero and hidden while the pack builder or cart is open.
  */
-export function MobileBuyBar({ activeFlavor, onAddPack, hidden = false }) {
+export function MobileBuyBar({ activeFlavor, onAddPack, pinned, hidden = false }) {
   const [visible, setVisible] = useState(false);
   const reduced = useReducedMotionPreference();
 
@@ -22,12 +22,17 @@ export function MobileBuyBar({ activeFlavor, onAddPack, hidden = false }) {
         const br = builderEl.getBoundingClientRect();
         builderVisible = br.top < window.innerHeight * 0.85 && br.bottom > 100;
       }
-      setVisible(heroBottom < 120 && !builderVisible);
+      // The line-up has its own buy button in the same place
+      const ring = pinned && document.getElementById('flavors')?.getBoundingClientRect();
+      const ringVisible = Boolean(ring) && ring.top < window.innerHeight * 0.8 && ring.bottom > window.innerHeight * 0.6;
+      const inside = pinned && document.getElementById('inside')?.getBoundingClientRect();
+      const insideVisible = Boolean(inside) && inside.top < window.innerHeight * 0.8 && inside.bottom > window.innerHeight * 0.6;
+      setVisible(heroBottom < 120 && !builderVisible && !ringVisible && !insideVisible);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [pinned]);
 
   const show = visible && !hidden;
   const price = calculateFlavorPackPrice(activeFlavor, false);

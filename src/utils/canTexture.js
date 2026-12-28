@@ -1,139 +1,10 @@
 import * as THREE from 'three';
 
 const textureCache = new Map();
-const garnishTextureCache = new Map();
-let metalRoughnessCache = null;
-let condensationBumpCache = null;
-let softboxGradientCache = null;
 
 export function clearLabelTextureCache() {
   textureCache.forEach((tex) => tex.dispose());
   textureCache.clear();
-}
-
-export function preloadAllLabelTextures(flavors) {
-  flavors.forEach((f) => {
-    getCanLabelTexture(f);
-  });
-}
-
-/**
- * Generates a smooth horizontal gradient alpha/luminance texture for soft photographic studio lightformers.
- */
-export function getSoftboxGradientTexture() {
-  if (softboxGradientCache) return softboxGradientCache;
-  const canvas = document.createElement('canvas');
-  canvas.width = 256;
-  canvas.height = 256;
-  const ctx = canvas.getContext('2d');
-  const g = ctx.createRadialGradient(128, 128, 10, 128, 128, 128);
-  g.addColorStop(0, 'rgba(255,255,255,1)');
-  g.addColorStop(0.45, 'rgba(242,245,250,0.72)');
-  g.addColorStop(0.8, 'rgba(215,222,232,0.2)');
-  g.addColorStop(1, 'rgba(200,208,220,0)');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 256, 256);
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  softboxGradientCache = tex;
-  return tex;
-}
-
-/**
- * Generates crisp canvas textures for recognizable 3D fruit slices (Blood Orange wheel, Yuzu half, Peach slice).
- */
-export function getCitrusSliceTexture(kind) {
-  if (garnishTextureCache.has(kind)) return garnishTextureCache.get(kind);
-  const size = 512;
-  const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
-  const cx = size / 2;
-  const cy = size / 2;
-  const r = size * 0.46;
-
-  // Outer rind
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.fillStyle =
-    kind === 'blood-orange'
-      ? '#C82811'
-      : kind === 'yuzu'
-        ? '#E3C628'
-        : kind === 'lime'
-          ? '#4CA61E'
-          : '#FFB17D';
-  ctx.fill();
-
-  // White pith ring
-  ctx.beginPath();
-  ctx.arc(cx, cy, r * 0.91, 0, Math.PI * 2);
-  ctx.fillStyle = '#FFF5E1';
-  ctx.fill();
-
-  // Inner pulp background
-  ctx.beginPath();
-  ctx.arc(cx, cy, r * 0.83, 0, Math.PI * 2);
-  ctx.fillStyle =
-    kind === 'blood-orange'
-      ? '#FFF0D6'
-      : kind === 'yuzu'
-        ? '#FAFFCF'
-        : kind === 'lime'
-          ? '#E9FFC7'
-          : '#FFD8B0';
-  ctx.fill();
-
-  // Radial segments
-  const segs = 10;
-  for (let i = 0; i < segs; i++) {
-    const a0 = (i / segs) * Math.PI * 2 + 0.055;
-    const a1 = ((i + 1) / segs) * Math.PI * 2 - 0.055;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, r * 0.79, a0, a1);
-    ctx.closePath();
-
-    const grad = ctx.createRadialGradient(cx, cy, r * 0.1, cx, cy, r * 0.8);
-    if (kind === 'blood-orange') {
-      grad.addColorStop(0, i % 2 === 0 ? '#8C0B10' : '#B51714');
-      grad.addColorStop(0.55, '#DC2D18');
-      grad.addColorStop(1, '#FF6F2C');
-    } else if (kind === 'yuzu') {
-      grad.addColorStop(0, '#F0DD3A');
-      grad.addColorStop(1, '#FFEC82');
-    } else if (kind === 'lime') {
-      grad.addColorStop(0, '#53B016');
-      grad.addColorStop(1, '#A4E848');
-    } else {
-      grad.addColorStop(0, '#FF9E6E');
-      grad.addColorStop(1, '#FFE4BF');
-    }
-    ctx.fillStyle = grad;
-    ctx.fill();
-
-    // Subtle juice vesicle speckles
-    ctx.fillStyle = 'rgba(255,255,255,0.22)';
-    const mid = (a0 + a1) / 2;
-    for (let d = 0.28; d < 0.74; d += 0.15) {
-      ctx.beginPath();
-      ctx.arc(cx + Math.cos(mid) * r * d, cy + Math.sin(mid) * r * d, 4, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  // Center pith star
-  ctx.beginPath();
-  ctx.arc(cx, cy, r * 0.11, 0, Math.PI * 2);
-  ctx.fillStyle = '#FFF9EC';
-  ctx.fill();
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  garnishTextureCache.set(kind, tex);
-  return tex;
 }
 
 /**
@@ -400,35 +271,35 @@ export function getCanLabelTexture(flavor) {
   ctx.textAlign = 'center';
   ctx.fillStyle = t.labelInk;
   ctx.globalAlpha = 0.88;
-  ctx.font = '600 22px "JetBrains Mono", monospace';
-  ctx.fillText(`NO. ${flavor.number}  •  COLD-PRESSED SPARKLING DRINK`, cx, 118);
+  ctx.font = '600 19px "Plus Jakarta Sans Variable", sans-serif';
+  ctx.fillText(`NO. ${flavor.number}  •  COLD-PRESSED SPARKLING DRINK`, cx, 124);
   ctx.globalAlpha = 1;
 
   // Giant bold brand wordmark: SOLA
   ctx.save();
-  ctx.font = '800 206px "Syne", "Plus Jakarta Sans", sans-serif';
+  ctx.font = '800 158px "Syne Variable", "Plus Jakarta Sans Variable", sans-serif';
   ctx.fillStyle = t.labelInk;
   ctx.shadowColor = 'rgba(0,0,0,0.24)';
   ctx.shadowBlur = 22;
   ctx.shadowOffsetY = 8;
-  ctx.fillText('SOLA', cx, 302);
+  ctx.fillText('SOLA', cx, 284);
   ctx.restore();
 
   ctx.fillStyle = t.labelBand;
-  ctx.fillRect(cx - 250, 336, 500, 5);
+  ctx.fillRect(cx - 200, 326, 400, 5);
 
   drawFlavorIllustration(ctx, flavor.id, cx, 535, 142, t);
 
   ctx.fillStyle = t.labelInk;
-  ctx.font = '700 80px "Fraunces", Georgia, serif';
+  ctx.font = '700 62px "Fraunces Variable", Georgia, serif';
   ctx.fillText(flavor.name.toUpperCase(), cx, 770);
 
   ctx.fillStyle = t.labelBand;
-  ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+  ctx.font = '700 23px "Plus Jakarta Sans Variable", sans-serif';
   ctx.fillText(flavor.subtitle.toUpperCase(), cx, 822);
 
   // Clean nutrition pill bar
-  const pillW = 680;
+  const pillW = 560;
   const pillH = 66;
   ctx.save();
   ctx.fillStyle = 'rgba(0,0,0,0.34)';
@@ -440,7 +311,7 @@ export function getCanLabelTexture(flavor) {
   ctx.stroke();
 
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = '600 24px "JetBrains Mono", monospace';
+  ctx.font = '600 20px "Plus Jakarta Sans Variable", sans-serif';
   ctx.fillText(
     `${flavor.stats.calories} CAL   •   ${flavor.stats.sugar}G SUGAR   •   ${flavor.stats.fiber}G FIBER   •   ${flavor.stats.volume}`,
     cx,
@@ -452,15 +323,15 @@ export function getCanLabelTexture(flavor) {
   const lx = 260;
   ctx.textAlign = 'left';
   ctx.fillStyle = t.labelBand;
-  ctx.font = '600 22px "JetBrains Mono", monospace';
+  ctx.font = '600 22px "Plus Jakarta Sans Variable", sans-serif';
   ctx.fillText('COLD-PRESSED MANIFESTO', lx - 140, 180);
 
   ctx.fillStyle = t.labelInk;
-  ctx.font = '700 54px "Fraunces", Georgia, serif';
+  ctx.font = '700 54px "Fraunces Variable", Georgia, serif';
   ctx.fillText('REAL FRUIT.', lx - 140, 260);
   ctx.fillText('ZERO NOISE.', lx - 140, 322);
 
-  ctx.font = '500 25px "Plus Jakarta Sans", sans-serif';
+  ctx.font = '500 25px "Plus Jakarta Sans Variable", sans-serif';
   ctx.globalAlpha = 0.92;
   const words = flavor.description.split(' ');
   let line = '';
@@ -479,10 +350,10 @@ export function getCanLabelTexture(flavor) {
 
   ctx.globalAlpha = 1;
   ctx.fillStyle = t.labelBand;
-  ctx.font = '600 20px "JetBrains Mono", monospace';
+  ctx.font = '600 20px "Plus Jakarta Sans Variable", sans-serif';
   ctx.fillText('INGREDIENTS:', lx - 140, 690);
   ctx.fillStyle = t.labelInk;
-  ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+  ctx.font = '500 22px "Plus Jakarta Sans Variable", sans-serif';
   flavor.ingredients.slice(0, 4).forEach((ing, i) => {
     ctx.fillText(`• ${ing}`, lx - 140, 728 + i * 32);
   });
@@ -498,7 +369,7 @@ export function getCanLabelTexture(flavor) {
   ctx.stroke();
 
   ctx.fillStyle = t.labelInk;
-  ctx.font = '800 32px "Syne", sans-serif';
+  ctx.font = '800 32px "Syne Variable", sans-serif';
   ctx.fillText('NUTRITION', rx + 26, 210);
   ctx.fillStyle = t.labelBand;
   ctx.fillRect(rx + 26, 228, 258, 4);
@@ -511,7 +382,7 @@ export function getCanLabelTexture(flavor) {
     ['Serve Temp', flavor.stats.serveTemp],
     ['Caffeine', '0mg'],
   ];
-  ctx.font = '600 23px "JetBrains Mono", monospace';
+  ctx.font = '600 23px "Plus Jakarta Sans Variable", sans-serif';
   facts.forEach(([k, v], i) => {
     const fy = 278 + i * 48;
     ctx.fillStyle = t.labelInk;
@@ -543,12 +414,18 @@ export function getCanLabelTexture(flavor) {
     if (bx > rx + 268) break;
   }
   ctx.textAlign = 'center';
-  ctx.font = '600 18px "JetBrains Mono", monospace';
+  ctx.font = '600 18px "Plus Jakarta Sans Variable", sans-serif';
   ctx.fillText(`0 84920 00${flavor.number}8 4`, rx + 155, 788);
 
   ctx.fillStyle = t.labelInk;
-  ctx.font = '600 20px "JetBrains Mono", monospace';
+  ctx.font = '600 20px "Plus Jakarta Sans Variable", sans-serif';
   ctx.fillText('♻ 100% RECYCLABLE ALUMINUM', rx + 155, 868);
+
+  // Solid edge rows: the shoulder and base of the can stretch these pixels
+  ctx.fillStyle = t.labelBgTop;
+  ctx.fillRect(0, 0, W, 14);
+  ctx.fillStyle = t.labelBgBottom;
+  ctx.fillRect(0, H - 14, W, 14);
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
@@ -556,77 +433,4 @@ export function getCanLabelTexture(flavor) {
   texture.needsUpdate = true;
   textureCache.set(flavor.id, texture);
   return texture;
-}
-
-/**
- * Generates a fine brushed aluminum roughness map for smooth metallic falloff on rims and lid.
- */
-export function getBrushedMetalTexture() {
-  if (metalRoughnessCache) return metalRoughnessCache;
-
-  const size = 512;
-  const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
-
-  ctx.fillStyle = '#525252';
-  ctx.fillRect(0, 0, size, size);
-
-  for (let i = 0; i < 1400; i++) {
-    const y = Math.random() * size;
-    const shade = 68 + Math.floor(Math.random() * 44);
-    ctx.fillStyle = `rgb(${shade},${shade},${shade})`;
-    ctx.fillRect(0, y, size, 1);
-  }
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(2, 2);
-  metalRoughnessCache = tex;
-  return tex;
-}
-
-/**
- * Generates a subtle lower-half-weighted condensation micro-bump texture so the upper SOLA logo stays razor-clean.
- */
-export function getCondensationBumpTexture() {
-  if (condensationBumpCache) return condensationBumpCache;
-
-  const size = 512;
-  const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
-
-  ctx.fillStyle = '#202020';
-  ctx.fillRect(0, 0, size, size);
-
-  let seed = 8831;
-  const rand = () => {
-    seed = (seed * 16807) % 2147483647;
-    return (seed - 1) / 2147483646;
-  };
-
-  for (let i = 0; i < 360; i++) {
-    const x = rand() * size;
-    // Cluster stronger toward lower half (y near bottom)
-    const y = Math.pow(rand(), 0.58) * size;
-    const r = 0.8 + rand() * 3.1;
-    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, '#EBEBEB');
-    g.addColorStop(0.55, '#8A8A8A');
-    g.addColorStop(1, '#202020');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.ClampToEdgeWrapping;
-  condensationBumpCache = tex;
-  return tex;
 }

@@ -19,15 +19,11 @@ export function ReviewsSection({ reviews, activeFlavor }) {
   return (
     <section
       id="reviews"
-      className="relative py-[var(--space-section)] transition-colors duration-slow ease-sola"
-      style={{
-        background: `linear-gradient(180deg, ${activeFlavor.theme.surfaceAlt} 0%, ${activeFlavor.theme.sectionBg} 100%)`,
-      }}
+      className="relative"
     >
-      <div className="mx-auto max-w-4xl px-5 text-center lg:px-8">
-        <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-3)]">
-          Sample tasting notes · Concept copy
-        </div>
+      <div className="section-bg" style={{ backgroundColor: activeFlavor.theme.sectionBg }} />
+      <div className="section-content py-[var(--space-section)] mx-auto max-w-4xl px-5 text-center lg:px-8">
+        <h2 className="text-[15px] font-medium text-[var(--ink-2)]">Sample quotes, written for this concept</h2>
 
         <div className="relative mt-8 min-h-[210px] sm:min-h-[230px]">
           <AnimatePresence mode="wait">
@@ -40,7 +36,7 @@ export function ReviewsSection({ reviews, activeFlavor }) {
               className="flex flex-col items-center"
             >
               <p
-                className="font-serif italic font-medium leading-[1.32] tracking-[-0.01em]"
+                className="font-serif font-medium leading-[1.32] tracking-[-0.01em]"
                 style={{
                   fontSize: 'clamp(1.45rem, 1.05rem + 1.8vw, 2.55rem)',
                   color: activeFlavor.theme.lightTemp,
